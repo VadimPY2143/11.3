@@ -1,62 +1,48 @@
 #include <iostream>
-#include "price.h"
+#include <cstring>
+#include <limits>
+#include "funcs.h"
 
 using namespace std;
 
 int main() {
-
-    Price prices[MAX_SIZE];
-    int count = 0;
-
+    char filename[MAX_NAME_LEN];
     int choice;
+    
+    cout << "===== ПРОГРАМА УПРАВЛІННЯ ТОВАРАМИ =====\n";
+    cout << "Введіть ім'я файлу для роботи: ";
+    cin.getline(filename, MAX_NAME_LEN);
+    
+    if (strlen(filename) == 0) {
+        cout << "Помилка: ім'я файлу не може бути порожним!\n";
+        return 1;
+    }
+    
     do {
-        cout << "=== Меню ===" << endl;
-        cout << "1. Введення даних" << endl;
-        cout << "2. Сортування за назвою магазину" << endl;
-        cout << "3. Пошук товару за назвою" << endl;
-        cout << "4. Вивід усіх даних" << endl;
-        cout << "0. Вихід" << endl;
-        cout << "Виберіть дію: ";
-        cin >> choice;
-        cin.ignore();
-
+        displayMenu();
+        choice = getMenuChoice();
+        
         switch (choice) {
             case 1:
-                inputData(prices, count);
+                createNewFile(filename);
                 break;
             case 2:
-                if (count == 0) {
-                    cout << "Масив порожній!" << endl;
-                } else {
-                    sortByStoreName(prices, count);
-                    cout << "Масив відсортований за назвою магазину." << endl;
-                }
+                viewAllProducts(filename);
                 break;
-            case 3: {
-                if (count == 0) {
-                    cout << "Масив порожній!" << endl;
-                } else {
-                    char productName[MAX_NAME_LEN];
-                    cout << "Введіть назву товару для пошуку: ";
-                    cin.getline(productName, MAX_NAME_LEN);
-                    searchByProductName(prices, count, productName);
-                }
+            case 3:
+                addProduct(filename);
                 break;
-            }
             case 4:
-                if (count == 0) {
-                    cout << "Масив порожній!" << endl;
-                } else {
-                    displayAll(prices, count);
-                }
+                searchProduct(filename);
                 break;
             case 0:
-                cout << "До побачення!" << endl;
+                cout << "\nДо побачення!\n";
                 break;
             default:
-                cout << "Невірний вибір!" << endl;
+                cout << "Помилка: виберіть пункт меню від 0 до 4!\n";
         }
+        
     } while (choice != 0);
-
+    
     return 0;
 }

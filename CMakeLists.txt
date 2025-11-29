@@ -15,13 +15,13 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(10_3 
     main.cpp
-    price.h
-    price.cpp
+        funcs.h
+        funcs.cpp
 )
 
 add_executable(runTests 
     tests.cpp
-    price.cpp
+        funcs.cpp
 )
 
 target_link_libraries(runTests gtest gtest_main)
